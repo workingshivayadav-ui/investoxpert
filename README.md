@@ -75,18 +75,41 @@ The homepage is organized into single-purpose Server and Client components, cust
 - **Shared State & Modular Modals (`ConsultationProvider.tsx`, `src/components/modals/`):** Cross-section search/city filter context plus separated modal components (`ModalShell.tsx`, `ConsultationModal.tsx`, `ProjectDetailModal.tsx`, `InsightDetailModal.tsx`, `VideoTestimonialModal.tsx`).
 
 ### 2. Server-Side Rendering (SSR) & Next.js App Router
-This project uses the **Next.js App Router** architecture to combine **React Server Components (RSC)**, **Server-Side Rendering (SSR)**, and **Next.js 16 Cache Components**:
+This project uses the **Next.js App Router (`16.5.3`)** to combine **Server-Side Rendering (SSR)**, **React Server Components (RSC)**, **Streaming (`<Suspense>`)**, and **Next.js 16 Cache Components** so initial page loads are fast, SEO-friendly, and minimally hydrated:
 
+#### How SSR & Rendering Work Here (vs. Traditional Client-Side Rendering)
+- In traditional Client-Side Rendering (CSR), the server sends an almost empty HTML shell and the browser has to download, parse, and execute JavaScript before fetching content and painting the UI.
+- With **Next.js App Router SSR + React Server Components**, the server pre-renders complete semantic HTML (`Hero`, `Featured Projects`, `Investment Journey`, `FAQs`, `Footer`, and Open Graph metadata from `src/app/layout.tsx`) on the server first. The browser can paint content immediately on first byte while search engine crawlers receive full HTML without waiting for client-side API waterfalls.
+
+#### Request & Rendering Lifecycle
+```text
+Browser Request (/)
+   |
+   +--> Next.js Server / Vercel Edge
+   |       |-- Executes RootLayout (src/app/layout.tsx) -> fonts & metadata
+   |       |-- Streams Suspense shell (src/app/page.tsx)
+   |       |-- Awaits getHomepageData() on server ('use cache', cacheLife("hours"))
+   |       `-- Renders Server Components + initial HTML for Client Islands
+   |
+   +--> HTML + RSC Payload Sent to Browser
+           |-- Immediate SSR HTML paint + SEO tags (hero copy, listings, FAQs)
+           |-- PageLoader animates non-blocking intro & fades cleanly at 100%
+           `-- React selectively hydrates ONLY 'use client' interactive islands
+```
+
+#### Key Architectural Decisions in This Codebase
 - **Server Components by Default (`src/app/layout.tsx`, `src/app/page.tsx`):**
-  - Routes and layouts in the App Router are Server Components by default.
-  - `HomePage` (`src/app/page.tsx`) loads homepage data exclusively on the server via `getHomepageData()` (`src/lib/homepage-service.ts`), keeping server data-fetching logic out of the browser JavaScript bundle.
-  - Presentational sections with no client-side state (`TrustedDevelopers`, `WhyInvestoXpert`, `InvestmentJourney`, `WhatWeStandFor`) render purely on the server to HTML, improving **First Contentful Paint (FCP)**, **Core Web Vitals**, and **SEO**.
-- **Scoped Client Islands (`'use client'`):**
-  - Only components that require React state, event handlers, browser animations, or interactive modals (`PageLoader`, `HeroSection`, `FeaturedProjects`, `ExploreMarkets`, `MarketIntelligence`, `AwardsSection`, `ConsultationBanner`, `OurPresence`, `VideoTestimonials`, `PastEvents`, `DreamHomeSection`, `FaqSection`, `Footer`, `CarouselControls`, `ConsultationProvider`, and `modals/*`) opt into client hydration.
-  - Wrapping Server Components inside `<ConsultationProvider>` preserves server rendering for those static children—Next.js renders them on the server and slots them into the client provider boundary.
-- **Next.js 16 Cache Components & Streaming (`<Suspense>`):**
+  - Every file under `src/app/` defaults to a Server Component unless marked `'use client'`.
+  - `HomepageContent` (`src/app/page.tsx`) is an `async` Server Component that awaits `getHomepageData()` (`src/lib/homepage-service.ts`) directly on the server—so server-only data assembly, caching rules, and raw dataset imports never bloat the browser bundle.
+  - Purely presentational sections (`TrustedDevelopers`, `WhyInvestoXpert`, `InvestmentJourney`, `WhatWeStandFor`) have **no `'use client'` directive**, meaning they ship **0 KB of client-side component JavaScript** and never need hydration.
+- **Scoped Client Islands & the Provider Composition ("Donut") Pattern:**
+  - Interactive UI leaves (`PageLoader`, `HeroSection`, `FeaturedProjects`, `ExploreMarkets`, `MarketIntelligence`, `AwardsSection`, `ConsultationBanner`, `OurPresence`, `VideoTestimonials`, `PastEvents`, `DreamHomeSection`, `FaqSection`, `Footer`, `CarouselControls`, `ConsultationProvider`, and `src/components/modals/*`) opt into `'use client'` only where browser APIs, React state, event listeners, or shared modals are needed.
+  - Because `HomepageContent` renders section components inside `<ConsultationProvider>{children}</ConsultationProvider>` on the server, static Server Component children stay server-rendered cleanly inside the client Context provider without turning the whole tree into client JS.
+  - `<PageLoader />` renders as a `fixed` visual overlay rather than gating `{children}` behind client state, ensuring full SSR markup is always present in the initial HTML response.
+- **Next.js 16 Cache Components, Streaming (`<Suspense>`), & Revalidation:**
   - `next.config.ts` enables `cacheComponents: true` and `partialPrefetching: true`.
-  - `getHomepageData()` uses the `'use cache'` directive with `cacheLife("hours")`, and `HomePage` wraps `<HomepageContent />` inside `<Suspense>` so the static shell renders immediately while server data streams cleanly.
+  - `getHomepageData()` uses the `'use cache'` directive with `cacheLife("hours")` (`1h` revalidate / `1d` expire window in `next build`), allowing cached server segments to be pre-rendered statically (`○ /` with `X-Nextjs-Prerender: 1`) or streamed dynamically behind `<Suspense>` in `HomePage` without blocking the shell.
+  - If backed by a live CMS or PostgreSQL database in production, changing `cacheLife` or adding `revalidateTag(...)` in `homepage-service.ts` enables instant On-Demand ISR without modifying any UI components.
 
 ### 3. Responsive Design Across Devices
 The layout adapts smoothly across all screen sizes with zero horizontal overflow:
