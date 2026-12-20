@@ -28,25 +28,25 @@ export function HeroSection({ onSearchSubmit }: HeroSectionProps) {
   };
 
   return (
-    <section className="relative flex w-full flex-col justify-between overflow-hidden bg-black text-white lg:min-h-[920px] xl:min-h-[1024px]">
-      {/* Desktop Hero composite photography (hero-bg.webp already carries the left black fade) */}
+    <section className="relative flex w-full flex-col justify-between overflow-hidden bg-black text-white md:min-h-[780px] lg:min-h-[920px] xl:min-h-[1024px]">
+      {/* Tablet / Desktop Full-Bleed Hero composite photography */}
       <div
-        className="pointer-events-none absolute inset-0 hidden bg-cover bg-center bg-no-repeat lg:block"
+        className="pointer-events-none absolute inset-0 hidden bg-cover bg-[68%_20%] bg-no-repeat md:block lg:bg-center"
         style={{ backgroundImage: "url('/images/hero-bg.webp')" }}
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-black/35 via-transparent to-transparent lg:block"
+        className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-black via-black/70 to-transparent md:block lg:from-black/35 lg:via-transparent"
         aria-hidden="true"
       />
 
       {/* Top Navigation Bar */}
-      <header className="relative z-20 mx-auto flex w-full max-w-[1260px] items-center justify-between px-4 pb-3 pt-5 sm:px-8 sm:pt-7 lg:pb-0 lg:pt-7">
+      <header className="relative z-20 mx-auto flex w-full max-w-[1260px] items-center justify-between px-4 pb-3 pt-5 sm:px-8 sm:pt-7 md:pb-0">
         <a href="#" aria-label="InvestoXpert Home" className="inline-flex items-center">
           <img
             src="/logos/investoxpert-logo.svg"
             alt="InvestoXpert - Redefining Realty"
-            className="h-10 w-auto sm:h-[54px] lg:h-[58px]"
+            className="h-10 w-auto sm:h-[52px] lg:h-[58px]"
           />
         </a>
 
@@ -59,36 +59,36 @@ export function HeroSection({ onSearchSubmit }: HeroSectionProps) {
         </button>
       </header>
 
-      {/* Mobile / Tablet Family Photo Band (below navbar, above copy — zero overlap on faces) */}
+      {/* Mobile Family Photo Band (< md only — below navbar, above copy with clear headroom) */}
       <div
-        className="pointer-events-none relative h-[250px] w-full shrink-0 sm:h-[310px] lg:hidden"
+        className="pointer-events-none relative h-[270px] w-full shrink-0 sm:h-[340px] md:hidden"
         aria-hidden="true"
       >
         <div
-          className="absolute inset-0 bg-cover bg-[72%_18%] bg-no-repeat"
+          className="absolute inset-0 bg-cover bg-[74%_10%] bg-no-repeat"
           style={{ backgroundImage: "url('/images/hero-bg.webp')" }}
         />
-        <div className="absolute inset-x-0 top-0 h-12 bg-gradient-to-b from-black to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black via-black/75 to-transparent" />
+        <div className="absolute inset-x-0 top-0 h-7 bg-gradient-to-b from-black/80 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black via-black/70 to-transparent" />
       </div>
 
       {/* Main Hero Copy & Search Widget */}
-      <div className="relative z-10 mx-auto -mt-5 flex w-full max-w-[1160px] flex-1 flex-col justify-end px-4 pb-10 pt-0 sm:-mt-6 sm:px-6 lg:mt-0 lg:px-5 lg:pb-24 lg:pt-14">
-        <div className="max-w-[540px]">
-          <p className="text-[11px] font-medium uppercase tracking-[0.06em] text-white/95 sm:text-base lg:text-[22px] lg:leading-[1.3]">
+      <div className="relative z-10 mx-auto -mt-5 flex w-full max-w-[1160px] flex-1 flex-col justify-end px-4 pb-10 pt-0 sm:-mt-6 sm:px-6 md:mt-0 md:px-6 md:pb-14 md:pt-12 lg:px-5 lg:pb-24 lg:pt-14">
+        <div className="max-w-[540px] md:max-w-[370px] lg:max-w-[540px]">
+          <p className="text-[11px] font-medium uppercase tracking-[0.06em] text-white/95 sm:text-base md:text-[14px] lg:text-[22px] lg:leading-[1.3]">
             TRUSTED BY 10,000+ PROPERTY BUYERS
           </p>
 
           <h1 className="mt-2 font-bold tracking-tight text-white lg:mt-2.5">
-            <span className="block text-[48px] leading-[1.02] sm:text-[66px] lg:text-[92px]">
+            <span className="block text-[48px] leading-[1.02] sm:text-[64px] lg:text-[92px]">
               India&apos;s
             </span>
-            <span className="mt-1 block text-[24px] leading-[1.15] sm:text-[32px] lg:text-[42px]">
+            <span className="mt-1 block text-[24px] leading-[1.15] sm:text-[30px] md:text-[28px] lg:text-[42px]">
               <span className="text-[#E51A4B]">#1</span> Real Estate Partner
             </span>
           </h1>
 
-          <p className="mt-4 max-w-[495px] text-[13px] leading-[1.65] text-white/90 sm:mt-5 sm:text-[16px] lg:text-[18px] lg:leading-[1.75]">
+          <p className="mt-4 max-w-[495px] text-[13px] leading-[1.65] text-white/90 sm:mt-5 sm:text-[15.5px] md:max-w-[360px] md:text-[14.5px] lg:max-w-[495px] lg:text-[18px] lg:leading-[1.75]">
             We don&apos;t just help you find a property. From identifying high-potential
             opportunities to supporting you beyond the purchase, InvestoXpert brings the
             expertise needed to help you invest with confidence all across India.
@@ -122,17 +122,17 @@ export function HeroSection({ onSearchSubmit }: HeroSectionProps) {
           {/* White Search Container */}
           <form
             onSubmit={handleBrowse}
-            className="flex flex-col gap-3.5 rounded-b-xl rounded-tr-xl bg-white p-4 text-[#111111] shadow-2xl sm:gap-4 sm:p-6 lg:flex-row lg:items-center lg:gap-0 lg:px-10 lg:py-7 xl:py-8"
+            className="flex flex-col gap-3.5 rounded-b-xl rounded-tr-xl bg-white p-4 text-[#111111] shadow-2xl sm:gap-4 sm:p-6 md:flex-row md:items-center md:gap-0 md:px-6 md:py-5 lg:px-10 lg:py-7 xl:py-8"
           >
             {/* Property Type Selector */}
-            <div className="flex flex-col border-b border-neutral-100 pb-3 lg:w-[235px] lg:border-b-0 lg:border-r lg:border-neutral-200 lg:pb-0 lg:pr-8 xl:w-[250px]">
+            <div className="flex flex-col border-b border-neutral-100 pb-3 md:w-[170px] md:border-b-0 md:border-r md:border-neutral-200 md:pb-0 md:pr-5 lg:w-[235px] lg:pr-8 xl:w-[250px]">
               <label
                 htmlFor="hero-property-type"
                 className="text-xs font-medium text-[#717171] sm:text-sm lg:text-[15px] xl:text-base"
               >
                 Type
               </label>
-              <div className="relative mt-1 inline-flex w-fit items-center lg:mt-1.5">
+              <div className="relative mt-1 inline-flex w-fit items-center md:mt-1.5">
                 <select
                   id="hero-property-type"
                   value={propertyType}
@@ -148,14 +148,14 @@ export function HeroSection({ onSearchSubmit }: HeroSectionProps) {
             </div>
 
             {/* Search Location / AI Input */}
-            <div className="flex flex-1 flex-col lg:px-9 xl:px-10">
+            <div className="flex flex-1 flex-col md:px-5 lg:px-9 xl:px-10">
               <label
                 htmlFor="hero-where-input"
                 className="text-xs font-medium text-[#717171] sm:text-sm lg:text-[15px] xl:text-base"
               >
                 Where
               </label>
-              <div className="mt-1.5 flex items-center gap-2.5 border-b border-neutral-100 pb-2 lg:mt-2 lg:border-none lg:pb-0">
+              <div className="mt-1.5 flex items-center gap-2.5 border-b border-neutral-100 pb-2 md:mt-2 md:border-none md:pb-0">
                 <Search className="h-4 w-4 shrink-0 text-[#717171] sm:h-5 sm:w-5" />
                 <input
                   id="hero-where-input"
@@ -176,7 +176,7 @@ export function HeroSection({ onSearchSubmit }: HeroSectionProps) {
             {/* CTA Button */}
             <button
               type="submit"
-              className="w-full cursor-pointer rounded-lg bg-[#E51A4B] px-7 py-3.5 text-sm font-medium text-white shadow-sm transition hover:bg-[#c91440] sm:py-4 sm:text-base lg:h-[68px] lg:w-[240px] lg:shrink-0 lg:text-[17px] xl:h-[76px] xl:w-[264px] xl:text-lg"
+              className="w-full cursor-pointer rounded-lg bg-[#E51A4B] px-7 py-3.5 text-sm font-medium text-white shadow-sm transition hover:bg-[#c91440] sm:py-4 sm:text-base md:h-[58px] md:w-[195px] md:shrink-0 md:px-5 lg:h-[68px] lg:w-[240px] lg:px-7 lg:text-[17px] xl:h-[76px] xl:w-[264px] xl:text-lg"
             >
               Browse Properties
             </button>
