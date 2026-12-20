@@ -73,7 +73,7 @@ export function HeroSection({ onSearchSubmit }: HeroSectionProps) {
       </div>
 
       {/* Main Hero Copy & Search Widget */}
-      <div className="relative z-10 mx-auto -mt-5 flex w-full max-w-[1160px] flex-1 flex-col justify-end px-4 pb-10 pt-0 sm:-mt-6 sm:px-6 lg:mt-0 lg:px-5 lg:pb-24 lg:pt-28">
+      <div className="relative z-10 mx-auto -mt-5 flex w-full max-w-[1160px] flex-1 flex-col justify-end px-4 pb-10 pt-0 sm:-mt-6 sm:px-6 lg:mt-0 lg:px-5 lg:pb-24 lg:pt-14">
         <div className="max-w-[540px]">
           <p className="text-[11px] font-medium uppercase tracking-[0.06em] text-white/95 sm:text-base lg:text-[22px] lg:leading-[1.3]">
             TRUSTED BY 10,000+ PROPERTY BUYERS
@@ -96,7 +96,7 @@ export function HeroSection({ onSearchSubmit }: HeroSectionProps) {
         </div>
 
         {/* Search Widget */}
-        <div className="mt-7 w-full max-w-[1120px] sm:mt-10 lg:mt-16">
+        <div className="mt-7 w-full max-w-[1120px] sm:mt-10 lg:mt-24 xl:mt-28">
           {/* Tabs */}
           <div className="inline-flex divide-x divide-white/15 overflow-hidden rounded-t-xl backdrop-blur-md">
             {(["Buy", "Rent", "AI"] as const).map((tab) => {
