@@ -140,3 +140,18 @@ export interface HomepageData {
   generatedAtIso: string;
 }
 
+export type ModalState =
+  | { type: "closed" }
+  | { type: "consultation"; subject?: string; city?: string }
+  | { type: "project"; project: PropertyProject }
+  | { type: "insight"; insight: MarketInsight }
+  | { type: "video"; testimonial: VideoTestimonial };
+
+export interface ConsultationFormData {
+  name: string;
+  phone: string;
+  email: string;
+  city: string;
+  message: string;
+}
+

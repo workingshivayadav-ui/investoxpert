@@ -1,74 +1,30 @@
 "use client";
 
-import { useRef, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import type { MarketInsight } from "@/types/homepage";
+import { useSnapCarousel } from "@/hooks/useSnapCarousel";
 import { useConsultationModal } from "./ConsultationProvider";
+import { CarouselControls } from "./CarouselControls";
 
 interface MarketIntelligenceProps {
   insights: MarketInsight[];
 }
 
 export function MarketIntelligence({ insights }: MarketIntelligenceProps) {
-  const [offset, setOffset] = useState(0);
-  const [activeSlide, setActiveSlide] = useState(0);
-  const trackRef = useRef<HTMLDivElement>(null);
+  const {
+    trackRef,
+    offset,
+    activeSlide,
+    scrollToSlide,
+    handleTrackScroll,
+    handlePrev,
+    handleNext,
+  } = useSnapCarousel(insights.length);
   const { openInsightModal } = useConsultationModal();
 
   const orderedInsights = insights.map(
     (_, idx) => insights[(idx + offset) % insights.length]
   );
-
-  const isHorizontalTrack = () => {
-    const el = trackRef.current;
-    return Boolean(el && el.scrollWidth > el.clientWidth + 8);
-  };
-
-  const scrollToSlide = (index: number) => {
-    const el = trackRef.current;
-    if (!el) return;
-    const bounded = (index + insights.length) % insights.length;
-    const card = el.children[bounded] as HTMLElement | undefined;
-    if (card) {
-      el.scrollTo({
-        left: card.offsetLeft - el.offsetLeft,
-        behavior: "smooth",
-      });
-    }
-    setActiveSlide(bounded);
-  };
-
-  const handleTrackScroll = () => {
-    const el = trackRef.current;
-    if (!el || !isHorizontalTrack()) return;
-    const children = Array.from(el.children) as HTMLElement[];
-    let closestIdx = 0;
-    let minDistance = Infinity;
-    children.forEach((child, idx) => {
-      const dist = Math.abs(child.offsetLeft - el.offsetLeft - el.scrollLeft);
-      if (dist < minDistance) {
-        minDistance = dist;
-        closestIdx = idx;
-      }
-    });
-    setActiveSlide(closestIdx);
-  };
-
-  const handlePrev = () => {
-    if (isHorizontalTrack()) {
-      scrollToSlide(activeSlide - 1);
-      return;
-    }
-    setOffset((prev) => (prev - 1 + insights.length) % insights.length);
-  };
-
-  const handleNext = () => {
-    if (isHorizontalTrack()) {
-      scrollToSlide(activeSlide + 1);
-      return;
-    }
-    setOffset((prev) => (prev + 1) % insights.length);
-  };
 
   return (
     <section id="market-intelligence" className="w-full bg-white pb-16 pt-8 sm:pb-24 sm:pt-12 lg:pb-28">
@@ -161,42 +117,17 @@ export function MarketIntelligence({ insights }: MarketIntelligenceProps) {
           </button>
 
           {/* Mobile / Tablet Carousel Controls */}
-          <div className="mt-4 flex items-center justify-between gap-4 lg:justify-center xl:hidden">
-            <div className="flex items-center gap-1.5 lg:hidden" aria-label="Slide indicators">
-              {insights.map((item, idx) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => scrollToSlide(idx)}
-                  aria-label={`View insight ${idx + 1}`}
-                  className={`h-2 cursor-pointer rounded-full transition-all ${
-                    activeSlide === idx
-                      ? "w-6 bg-[#E51A4B]"
-                      : "w-2 bg-[#E5D5D9] hover:bg-[#c8aeb5]"
-                  }`}
-                />
-              ))}
-            </div>
-
-            <div className="flex items-center gap-3">
-              <button
-                type="button"
-                onClick={handlePrev}
-                aria-label="Previous market insights"
-                className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-[#E51A4B] text-white shadow-sm transition hover:bg-[#c91440]"
-              >
-                <ArrowLeft className="h-4 w-4" />
-              </button>
-              <button
-                type="button"
-                onClick={handleNext}
-                aria-label="Next market insights"
-                className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-[#E51A4B] text-white shadow-sm transition hover:bg-[#c91440]"
-              >
-                <ArrowRight className="h-4 w-4" />
-              </button>
-            </div>
-          </div>
+          <CarouselControls
+            items={insights}
+            activeSlide={activeSlide}
+            onSelectSlide={scrollToSlide}
+            onPrev={handlePrev}
+            onNext={handleNext}
+            indicatorGroupLabel="Slide indicators"
+            itemAriaPrefix="View insight"
+            prevAriaLabel="Previous market insights"
+            nextAriaLabel="Next market insights"
+          />
         </div>
       </div>
     </section>

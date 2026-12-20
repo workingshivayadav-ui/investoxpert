@@ -1,74 +1,30 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Users } from "lucide-react";
+import { ArrowRight, Users } from "lucide-react";
 import type { PastEvent } from "@/types/homepage";
+import { useSnapCarousel } from "@/hooks/useSnapCarousel";
 import { useConsultationModal } from "./ConsultationProvider";
+import { CarouselControls } from "./CarouselControls";
 
 interface PastEventsProps {
   events: PastEvent[];
 }
 
 export function PastEvents({ events }: PastEventsProps) {
-  const [offset, setOffset] = useState(0);
-  const [activeSlide, setActiveSlide] = useState(0);
-  const trackRef = useRef<HTMLDivElement>(null);
+  const {
+    trackRef,
+    offset,
+    activeSlide,
+    scrollToSlide,
+    handleTrackScroll,
+    handlePrev,
+    handleNext: handleRotate,
+  } = useSnapCarousel(events.length);
   const { openConsultation } = useConsultationModal();
 
   const orderedEvents = events.map(
     (_, idx) => events[(idx + offset) % events.length]
   );
-
-  const isHorizontalTrack = () => {
-    const el = trackRef.current;
-    return Boolean(el && el.scrollWidth > el.clientWidth + 8);
-  };
-
-  const scrollToSlide = (index: number) => {
-    const el = trackRef.current;
-    if (!el) return;
-    const bounded = (index + events.length) % events.length;
-    const card = el.children[bounded] as HTMLElement | undefined;
-    if (card) {
-      el.scrollTo({
-        left: card.offsetLeft - el.offsetLeft,
-        behavior: "smooth",
-      });
-    }
-    setActiveSlide(bounded);
-  };
-
-  const handleTrackScroll = () => {
-    const el = trackRef.current;
-    if (!el || !isHorizontalTrack()) return;
-    const children = Array.from(el.children) as HTMLElement[];
-    let closestIdx = 0;
-    let minDistance = Infinity;
-    children.forEach((child, idx) => {
-      const dist = Math.abs(child.offsetLeft - el.offsetLeft - el.scrollLeft);
-      if (dist < minDistance) {
-        minDistance = dist;
-        closestIdx = idx;
-      }
-    });
-    setActiveSlide(closestIdx);
-  };
-
-  const handlePrev = () => {
-    if (isHorizontalTrack()) {
-      scrollToSlide(activeSlide - 1);
-      return;
-    }
-    setOffset((prev) => (prev - 1 + events.length) % events.length);
-  };
-
-  const handleRotate = () => {
-    if (isHorizontalTrack()) {
-      scrollToSlide(activeSlide + 1);
-      return;
-    }
-    setOffset((prev) => (prev + 1) % events.length);
-  };
 
   return (
     <section className="w-full bg-white py-14 sm:py-20 lg:py-24">
@@ -136,42 +92,20 @@ export function PastEvents({ events }: PastEventsProps) {
             </div>
 
             {/* Mobile / Tablet Carousel Controls & Desktop Circular Next Button */}
-            <div className="mt-4 flex items-center justify-between gap-4 lg:justify-center xl:mt-0">
-              <div className="flex items-center gap-1.5 lg:hidden" aria-label="Event slide indicators">
-                {events.map((event, idx) => (
-                  <button
-                    key={event.id}
-                    type="button"
-                    onClick={() => scrollToSlide(idx)}
-                    aria-label={`View event ${idx + 1}`}
-                    className={`h-2 cursor-pointer rounded-full transition-all ${
-                      activeSlide === idx
-                        ? "w-6 bg-[#E51A4B]"
-                        : "w-2 bg-[#E5D5D9] hover:bg-[#c8aeb5]"
-                    }`}
-                  />
-                ))}
-              </div>
-
-              <div className="flex items-center gap-3">
-                <button
-                  type="button"
-                  onClick={handlePrev}
-                  aria-label="Previous past events"
-                  className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-[#E51A4B] text-white shadow-sm transition hover:bg-[#c91440] lg:hidden"
-                >
-                  <ArrowLeft className="h-4 w-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={handleRotate}
-                  aria-label="Cycle past events"
-                  className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-[#E51A4B] text-white shadow-md transition hover:bg-[#c91440] lg:h-10 lg:w-10 xl:absolute xl:-right-14 xl:top-1/2 xl:-translate-y-1/2"
-                >
-                  <ArrowRight className="h-4 w-4" />
-                </button>
-              </div>
-            </div>
+            <CarouselControls
+              items={events}
+              activeSlide={activeSlide}
+              onSelectSlide={scrollToSlide}
+              onPrev={handlePrev}
+              onNext={handleRotate}
+              indicatorGroupLabel="Event slide indicators"
+              itemAriaPrefix="View event"
+              prevAriaLabel="Previous past events"
+              nextAriaLabel="Cycle past events"
+              wrapperClassName="mt-4 flex items-center justify-between gap-4 lg:justify-center xl:mt-0"
+              prevButtonClassName="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-[#E51A4B] text-white shadow-sm transition hover:bg-[#c91440] lg:hidden"
+              nextButtonClassName="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-[#E51A4B] text-white shadow-md transition hover:bg-[#c91440] lg:h-10 lg:w-10 xl:absolute xl:-right-14 xl:top-1/2 xl:-translate-y-1/2"
+            />
           </div>
         </div>
       </div>
