@@ -28,10 +28,10 @@ export function HeroSection({ onSearchSubmit }: HeroSectionProps) {
   };
 
   return (
-    <section className="relative flex w-full flex-col justify-between overflow-hidden bg-black text-white lg:min-h-[820px] xl:min-h-[900px] 2xl:min-h-[980px]">
+    <section className="relative flex w-full flex-col justify-between overflow-hidden bg-black text-white lg:min-h-[920px] xl:min-h-[1024px]">
       {/* Desktop Hero composite photography (hero-bg.webp already carries the left black fade) */}
       <div
-        className="pointer-events-none absolute inset-0 hidden bg-cover bg-[center_18%] bg-no-repeat lg:block"
+        className="pointer-events-none absolute inset-0 hidden bg-cover bg-center bg-no-repeat lg:block"
         style={{ backgroundImage: "url('/images/hero-bg.webp')" }}
         aria-hidden="true"
       />
@@ -73,22 +73,22 @@ export function HeroSection({ onSearchSubmit }: HeroSectionProps) {
       </div>
 
       {/* Main Hero Copy & Search Widget */}
-      <div className="relative z-10 mx-auto -mt-5 flex w-full max-w-[1160px] flex-1 flex-col justify-end px-4 pb-10 pt-0 sm:-mt-6 sm:px-6 lg:mt-0 lg:px-6 lg:pb-16 lg:pt-16 xl:px-5 xl:pb-20 xl:pt-20">
+      <div className="relative z-10 mx-auto -mt-5 flex w-full max-w-[1160px] flex-1 flex-col justify-end px-4 pb-10 pt-0 sm:-mt-6 sm:px-6 lg:mt-0 lg:px-5 lg:pb-24 lg:pt-28">
         <div className="max-w-[540px]">
-          <p className="text-[11px] font-medium uppercase tracking-[0.06em] text-white/95 sm:text-base lg:text-[19px] lg:leading-[1.3] xl:text-[22px]">
+          <p className="text-[11px] font-medium uppercase tracking-[0.06em] text-white/95 sm:text-base lg:text-[22px] lg:leading-[1.3]">
             TRUSTED BY 10,000+ PROPERTY BUYERS
           </p>
 
           <h1 className="mt-2 font-bold tracking-tight text-white lg:mt-2.5">
-            <span className="block text-[48px] leading-[1.02] sm:text-[66px] lg:text-[80px] xl:text-[92px]">
+            <span className="block text-[48px] leading-[1.02] sm:text-[66px] lg:text-[92px]">
               India&apos;s
             </span>
-            <span className="mt-1 block text-[24px] leading-[1.15] sm:text-[32px] lg:text-[36px] xl:text-[42px]">
+            <span className="mt-1 block text-[24px] leading-[1.15] sm:text-[32px] lg:text-[42px]">
               <span className="text-[#E51A4B]">#1</span> Real Estate Partner
             </span>
           </h1>
 
-          <p className="mt-4 max-w-[495px] text-[13px] leading-[1.65] text-white/90 sm:mt-5 sm:text-[16px] lg:text-[16.5px] lg:leading-[1.7] xl:text-[18px] xl:leading-[1.75]">
+          <p className="mt-4 max-w-[495px] text-[13px] leading-[1.65] text-white/90 sm:mt-5 sm:text-[16px] lg:text-[18px] lg:leading-[1.75]">
             We don&apos;t just help you find a property. From identifying high-potential
             opportunities to supporting you beyond the purchase, InvestoXpert brings the
             expertise needed to help you invest with confidence all across India.
@@ -96,7 +96,7 @@ export function HeroSection({ onSearchSubmit }: HeroSectionProps) {
         </div>
 
         {/* Search Widget */}
-        <div className="mt-7 w-full max-w-[1120px] sm:mt-10 lg:mt-12 xl:mt-14">
+        <div className="mt-7 w-full max-w-[1120px] sm:mt-10 lg:mt-16">
           {/* Tabs */}
           <div className="inline-flex divide-x divide-white/15 overflow-hidden rounded-t-xl backdrop-blur-md">
             {(["Buy", "Rent", "AI"] as const).map((tab) => {
