@@ -60,18 +60,19 @@ A responsive, production-ready frontend implementation of the **InvestoXpert** h
 ## Implementation Approach
 
 ### 1. Component-Driven Architecture
-The homepage is broken into 16 modular, strongly typed sections under `src/components/`, backed by centralized TypeScript interfaces (`src/types/homepage.ts`) and structured data (`src/data/homepage.ts`):
+The homepage is organized into single-purpose Server and Client components, custom hooks, and modular modal views backed by centralized TypeScript contracts (`src/types/homepage.ts`) and typed data (`src/data/homepage.ts`):
 
-- **Hero & Search Bar (`HeroSection.tsx`):** Responsive hero banner with `Buy` / `Rent` / `AI` tabs, property type selector (`Residential`, `Commercial`, `Plots`), search input, and smooth scroll-and-filter integration.
+- **Branded Preloader (`PageLoader.tsx`):** Non-blocking full-screen intro overlay mounted in `src/app/layout.tsx` that animates the authentic InvestoXpert SVG pinwheel and wordmark filling from `0%` to `100%`, respects `prefers-reduced-motion`, and unmounts cleanly once resources settle.
+- **Hero & Search Bar (`HeroSection.tsx`):** High-definition (`2160×1536`) desktop backdrop with exact Figma left dark fade, dedicated top family photo band on mobile so faces remain unobstructed, `Buy` / `Rent` / `AI` tabs, property type selector (`Residential`, `Commercial`, `Plots`), search input, and scroll-and-filter integration.
 - **Trusted Developers (`TrustedDevelopers.tsx`):** Vector SVG logos for Palm Olympia, M3M, Lodha, DLF, Sobha Realty, Omaxe, and Emaar India.
 - **Featured Projects (`FeaturedProjects.tsx`):** Interactive city selector (`Gurgaon`, `All Cities`, `Noida`), category filter pills (`Newest`, `Highest ROI`, `Luxury`, `Ready To Move`, `Under construction`), Increment Score badges, and project detail modals.
-- **Explore Market (`ExploreMarkets.tsx`):** 5-city market growth cards (`Gurgaon`, `Noida`, `Pune`, `Mumbai`, `Bangalore`) with average price/sq. ft. and city exploration triggers.
-- **Market Intelligence (`MarketIntelligence.tsx`):** 2x2 media coverage grid with interactive carousel navigation and full article summary modal.
+- **Explore Market (`ExploreMarkets.tsx`):** 5-city market growth cards (`Gurgaon`, `Noida`, `Pune`, `Mumbai`, `Bangalore`) with horizontal snap-scrolling on mobile/tablet, average price/sq. ft., and city exploration triggers.
+- **Market Intelligence (`MarketIntelligence.tsx`) & Past Events (`PastEvents.tsx`):** Desktop editorial grids (`2×2` grid and `4-card` asymmetric row) that adapt into touch-friendly horizontal snap-scroll carousels with shared pagination indicator pills and directional controls on mobile/tablet via `useSnapCarousel` (`src/hooks/useSnapCarousel.ts`) and `CarouselControls` (`CarouselControls.tsx`).
 - **Awards & Recognition (`AwardsSection.tsx`) & Consultation Banner (`ConsultationBanner.tsx`):** Industry recognitions and full-bleed consultation CTA.
 - **Why InvestoXpert (`WhyInvestoXpert.tsx`) & Our Presence (`OurPresence.tsx`):** 4 trust pillars, 8-city Head Office / Experience Centre cards with Google Maps links and appointment booking, plus a gradient metrics banner.
-- **Video Testimonials (`VideoTestimonials.tsx`) & Past Events (`PastEvents.tsx`):** Interactive featured testimonial switcher, playlist selector, video story preview modal, and events showcase.
-- **Our Investment Journey (`InvestmentJourney.tsx`):** Dark split intro banner, `OUR COMMITMENT. YOUR GROWTH.` section header, and a 6-step timeline (`01` to `06`) with extracted Figma SVG icons.
-- **What We Stand For (`WhatWeStandFor.tsx`), Dream Home (`DreamHomeSection.tsx`), FAQ (`FaqSection.tsx`), Modals (`ConsultationProvider.tsx`), & Footer (`Footer.tsx`):** Overlapping core values card, family connection banner, interactive FAQ accordion, shared consultation/enquiry dialog, and 4-column footer.
+- **Video Testimonials (`VideoTestimonials.tsx`) & Our Investment Journey (`InvestmentJourney.tsx`):** Interactive testimonial switcher, playlist selector, dark split intro banner, `OUR COMMITMENT. YOUR GROWTH.` header, and a 6-step timeline (`01` to `06`) with extracted Figma SVG icons.
+- **What We Stand For (`WhatWeStandFor.tsx`), Dream Home (`DreamHomeSection.tsx`), FAQ (`FaqSection.tsx`), & Footer (`Footer.tsx`):** Overlapping core values card, family connection banner, interactive FAQ accordion, and 4-column footer.
+- **Shared State & Modular Modals (`ConsultationProvider.tsx`, `src/components/modals/`):** Cross-section search/city filter context plus separated modal components (`ModalShell.tsx`, `ConsultationModal.tsx`, `ProjectDetailModal.tsx`, `InsightDetailModal.tsx`, `VideoTestimonialModal.tsx`).
 
 ### 2. Server-Side Rendering (SSR) & Next.js App Router
 This project uses the **Next.js App Router** architecture to combine **React Server Components (RSC)**, **Server-Side Rendering (SSR)**, and **Next.js 16 Cache Components**:
@@ -81,7 +82,7 @@ This project uses the **Next.js App Router** architecture to combine **React Ser
   - `HomePage` (`src/app/page.tsx`) loads homepage data exclusively on the server via `getHomepageData()` (`src/lib/homepage-service.ts`), keeping server data-fetching logic out of the browser JavaScript bundle.
   - Presentational sections with no client-side state (`TrustedDevelopers`, `WhyInvestoXpert`, `InvestmentJourney`, `WhatWeStandFor`) render purely on the server to HTML, improving **First Contentful Paint (FCP)**, **Core Web Vitals**, and **SEO**.
 - **Scoped Client Islands (`'use client'`):**
-  - Only components that require React state, event handlers, or interactive modals (`HeroSection`, `FeaturedProjects`, `ExploreMarkets`, `MarketIntelligence`, `AwardsSection`, `ConsultationBanner`, `OurPresence`, `VideoTestimonials`, `PastEvents`, `DreamHomeSection`, `FaqSection`, `Footer`, and `ConsultationProvider`) opt into client hydration.
+  - Only components that require React state, event handlers, browser animations, or interactive modals (`PageLoader`, `HeroSection`, `FeaturedProjects`, `ExploreMarkets`, `MarketIntelligence`, `AwardsSection`, `ConsultationBanner`, `OurPresence`, `VideoTestimonials`, `PastEvents`, `DreamHomeSection`, `FaqSection`, `Footer`, `CarouselControls`, `ConsultationProvider`, and `modals/*`) opt into client hydration.
   - Wrapping Server Components inside `<ConsultationProvider>` preserves server rendering for those static children—Next.js renders them on the server and slots them into the client provider boundary.
 - **Next.js 16 Cache Components & Streaming (`<Suspense>`):**
   - `next.config.ts` enables `cacheComponents: true` and `partialPrefetching: true`.
@@ -90,9 +91,9 @@ This project uses the **Next.js App Router** architecture to combine **React Ser
 ### 3. Responsive Design Across Devices
 The layout adapts smoothly across all screen sizes with zero horizontal overflow:
 
-- **Mobile (`375px+`):** Single-column stacked grids, mobile-optimized hero contrast scrims and search bar, 2-column developer logo grid, horizontal snap-scroll city strip, and a left-railed vertical journey timeline.
-- **Tablet (`640px - 1023px`):** 2-column grids for Featured Projects, Presence Centres, Core Values (with symmetrical quadrant borders), and Past Events.
-- **Laptop & Desktop (`1024px - 1440px+`):** Full `1120px-1160px` editorial grid matching the Figma design—4-column project & presence grids, 5-column market row, flanking carousel arrows (`xl+`), staggered 2-column zigzag journey timeline (`lg+`), and overlapping Values card.
+- **Mobile (`375px+`):** Dedicated top family photo band above crisp white-on-black hero copy, 2-column developer logo grid, horizontal snap-scroll strips with slide indicators & Prev/Next buttons for Explore Market, Market Intelligence, and Past Events, plus a left-railed vertical journey timeline.
+- **Tablet (`640px - 1023px`):** 2-column grids for Featured Projects, Presence Centres, and Core Values (with symmetrical quadrant borders), paired with compact horizontal snap-scroll carousels.
+- **Laptop & Desktop (`1024px - 1440px+`):** Full `1120px-1160px` editorial grid matching the Figma design—4-column project & presence grids, 5-column market row, 2x2 insights grid & flanking carousel arrows (`xl+`), staggered 2-column zigzag journey timeline (`lg+`), and overlapping Values card.
 
 ---
 
@@ -102,10 +103,17 @@ The layout adapts smoothly across all screen sizes with zero horizontal overflow
 src/
 |-- app/
 |   |-- globals.css          # Tailwind v4 theme tokens & base styles
-|   |-- layout.tsx           # Root Server Layout with Poppins font & metadata
+|   |-- layout.tsx           # Root Server Layout with Poppins font, metadata & PageLoader
 |   `-- page.tsx             # Server Component entrypoint & Suspense boundary
 |-- components/
+|   |-- modals/
+|   |   |-- ConsultationModal.tsx
+|   |   |-- InsightDetailModal.tsx
+|   |   |-- ModalShell.tsx
+|   |   |-- ProjectDetailModal.tsx
+|   |   `-- VideoTestimonialModal.tsx
 |   |-- AwardsSection.tsx
+|   |-- CarouselControls.tsx
 |   |-- ConsultationBanner.tsx
 |   |-- ConsultationProvider.tsx
 |   |-- DreamHomeSection.tsx
@@ -117,19 +125,22 @@ src/
 |   |-- InvestmentJourney.tsx
 |   |-- MarketIntelligence.tsx
 |   |-- OurPresence.tsx
+|   |-- PageLoader.tsx
 |   |-- PastEvents.tsx
 |   |-- TrustedDevelopers.tsx
 |   |-- VideoTestimonials.tsx
 |   `-- WhatWeStandFor.tsx
 |-- data/
 |   `-- homepage.ts          # Typed homepage content matching the Figma design
+|-- hooks/
+|   `-- useSnapCarousel.ts   # Shared snap-scroll + desktop rotation hook
 |-- lib/
 |   `-- homepage-service.ts  # Server-side cached data loader ('use cache')
 `-- types/
-    `-- homepage.ts          # TypeScript interfaces
+    `-- homepage.ts          # TypeScript interfaces & modal state contracts
 public/
 |-- icons/                   # Extracted Figma SVG icons for journey & values
-|-- images/                  # Optimized WebP section & card photography
+|-- images/                  # Optimized WebP photography (including 2160x1536 HD hero-bg)
 `-- logos/                   # Extracted SVG brand & developer logos
 ```
 
