@@ -10,9 +10,26 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://investoxpert-virid.vercel.app"),
   title: "InvestoXpert | India's #1 Real Estate Partner",
   description:
     "Trusted by 10,000+ property buyers. Discover verified Grade-A residential and commercial properties across Gurgaon, Noida, Pune, Mumbai, Bangalore, and Dubai.",
+  openGraph: {
+    title: "InvestoXpert | India's #1 Real Estate Partner",
+    description:
+      "Trusted by 10,000+ property buyers. Explore curated Grade-A residential and commercial properties across India.",
+    url: "https://investoxpert-virid.vercel.app",
+    siteName: "InvestoXpert",
+    type: "website",
+    images: [
+      {
+        url: "/images/hero-bg.webp",
+        width: 1440,
+        height: 1024,
+        alt: "InvestoXpert - India's #1 Real Estate Partner",
+      },
+    ],
+  },
   keywords: [
     "InvestoXpert",
     "Real Estate India",

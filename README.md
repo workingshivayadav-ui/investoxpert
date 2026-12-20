@@ -2,6 +2,7 @@
 
 A responsive, production-ready frontend implementation of the **InvestoXpert** homepage built with **Next.js 16 (App Router)**, **React 19**, **TypeScript**, and **Tailwind CSS v4**, adhering closely to the provided Figma design across desktop, tablet, and mobile viewports.
 
+- **Live Demo (Vercel):** [https://investoxpert-virid.vercel.app/](https://investoxpert-virid.vercel.app/)
 - **Repository:** [https://github.com/workingshivayadav-ui/investoxpert](https://github.com/workingshivayadav-ui/investoxpert)
 - **Design Reference:** [InvestoXpert Final Figma](https://www.figma.com/design/JQF99N8wqdjJP60cE1ZOCs/Investoxpert-Final?node-id=0-1)
 
@@ -139,3 +140,17 @@ public/
 - `npm run build` — Passed (`Next.js 16.5.3` Turbopack production build & TypeScript check)
 - `npm run lint` — Passed (`0` ESLint errors)
 - Multi-viewport browser audit (`1440px`, `1024px`, `768px`, `375px`) — `83/83` images and SVG icons loaded with zero horizontal overflow
+
+---
+
+## Vercel Deployment Setup
+
+The application is deployed at **[https://investoxpert-virid.vercel.app/](https://investoxpert-virid.vercel.app/)** and connected to the `main` branch of `workingshivayadav-ui/investoxpert`:
+
+- **Framework Preset:** `Next.js`
+- **Root Directory:** `./`
+- **Build Command:** `npm run build`
+- **Install Command:** `npm install`
+- **Node.js Version:** `20.x` or `24.x`
+- **Environment Variables:** None required (all structured data and optimized assets under `public/` are self-contained; `metadataBase` and Open Graph tags in `src/app/layout.tsx` point to `https://investoxpert-virid.vercel.app`)
+- **Continuous Deployment:** Every push to `main` automatically triggers a fresh Vercel production build and deployment.
