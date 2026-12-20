@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
+import { PageLoader } from "@/components/PageLoader";
 import "./globals.css";
 
 const poppins = Poppins({
@@ -46,6 +47,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${poppins.variable} antialiased`}>
       <body className="min-h-screen bg-white text-[#111111] font-sans selection:bg-[#E51A4B] selection:text-white">
+        <PageLoader />
         {children}
       </body>
     </html>
