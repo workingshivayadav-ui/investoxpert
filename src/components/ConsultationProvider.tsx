@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useState } from "react";
+import React, { createContext, useContext, useEffect, useState } from "react";
 import { X, CheckCircle2, Phone, Calendar, Sparkles, MapPin } from "lucide-react";
 import type { MarketInsight, PropertyProject, VideoTestimonial } from "@/types/homepage";
 
@@ -70,6 +70,15 @@ export function ConsultationProvider({ children }: { children: React.ReactNode }
 
   const closeModal = () => setModal({ type: "closed" });
 
+  useEffect(() => {
+    if (modal.type === "closed") return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeModal();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [modal.type]);
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitted(true);
@@ -98,16 +107,16 @@ export function ConsultationProvider({ children }: { children: React.ReactNode }
           onClick={closeModal}
         >
           <div
-            className="relative w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl sm:p-8"
+            className="relative max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl sm:p-8"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               onClick={closeModal}
               aria-label="Close dialog"
-              className="absolute right-4 top-4 rounded-full p-2 text-neutral-500 transition hover:bg-neutral-100 hover:text-neutral-900"
+              className="absolute right-3.5 top-3.5 z-20 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-neutral-300 bg-white text-[#111111] shadow-md transition hover:border-[#E51A4B] hover:bg-[#E51A4B] hover:text-white"
             >
-              <X className="h-5 w-5" />
+              <X className="h-5 w-5" strokeWidth={2.5} />
             </button>
 
             {modal.type === "consultation" && (
@@ -221,7 +230,7 @@ export function ConsultationProvider({ children }: { children: React.ReactNode }
 
             {modal.type === "project" && (
               <div>
-                <div className="overflow-hidden rounded-xl">
+                <div className="mt-5 overflow-hidden rounded-xl">
                   <img
                     src={modal.project.image}
                     alt={modal.project.title}
