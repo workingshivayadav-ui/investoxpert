@@ -13,7 +13,14 @@ const FILTER_TABS: ProjectCategory[] = [
   "Under construction",
 ];
 
-const CITY_OPTIONS = ["Gurgaon", "All Cities", "Noida"];
+const CITY_OPTIONS = [
+  "Gurgaon",
+  "All Cities",
+  "Noida",
+  "Bangalore",
+  "Pune",
+  "Mumbai",
+];
 
 interface FeaturedProjectsProps {
   projects: PropertyProject[];
@@ -22,6 +29,7 @@ interface FeaturedProjectsProps {
 export function FeaturedProjects({ projects }: FeaturedProjectsProps) {
   const [activeCategory, setActiveCategory] = useState<ProjectCategory>("Newest");
   const [cityMenuOpen, setCityMenuOpen] = useState(false);
+  const [showAll, setShowAll] = useState(false);
   const {
     openProjectModal,
     activeCityFilter,
@@ -40,11 +48,8 @@ export function FeaturedProjects({ projects }: FeaturedProjectsProps) {
         project.city.toLowerCase().includes(searchFilter.toLowerCase()) ||
         project.developerName.toLowerCase().includes(searchFilter.toLowerCase());
 
-      // When default city is "Gurgaon" and user hasn't explicitly filtered to Noida only,
-      // show all 4 curated featured cards (matching Figma), unless user switches to Noida
-      // or types a search query.
       const matchesCity =
-        activeCityFilter === "Gurgaon" || activeCityFilter === "All Cities"
+        activeCityFilter === "All Cities"
           ? true
           : project.city === activeCityFilter;
 
@@ -52,10 +57,13 @@ export function FeaturedProjects({ projects }: FeaturedProjectsProps) {
     });
   }, [projects, activeCategory, activeCityFilter, searchFilter]);
 
+  const visibleProjects = showAll ? filteredProjects : filteredProjects.slice(0, 4);
+
   const handleResetFilters = () => {
     setActiveCategory("Newest");
     setActiveCityFilter("All Cities");
     setSearchFilter("");
+    setShowAll(true);
   };
 
   return (
@@ -178,7 +186,7 @@ export function FeaturedProjects({ projects }: FeaturedProjectsProps) {
           </div>
         ) : (
           <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {filteredProjects.map((project, index) => {
+            {visibleProjects.map((project, index) => {
               const isFirst = index === 0;
               return (
                 <article

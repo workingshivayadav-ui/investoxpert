@@ -9,17 +9,13 @@ interface ExploreMarketsProps {
 }
 
 export function ExploreMarkets({ cities }: ExploreMarketsProps) {
-  const { setActiveCityFilter, setSearchFilter, openConsultation } = useConsultationModal();
+  const { setActiveCityFilter, setSearchFilter } = useConsultationModal();
 
   const handleExploreCity = (cityName: string) => {
-    if (cityName === "Gurgaon" || cityName === "Noida") {
-      setSearchFilter("");
-      setActiveCityFilter(cityName);
-      const el = document.getElementById("featured-projects");
-      el?.scrollIntoView({ behavior: "smooth", block: "start" });
-    } else {
-      openConsultation(`Explore ${cityName} Market Opportunities`, cityName);
-    }
+    setSearchFilter("");
+    setActiveCityFilter(cityName);
+    const el = document.getElementById("featured-projects");
+    el?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   return (

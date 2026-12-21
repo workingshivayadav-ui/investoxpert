@@ -34,6 +34,38 @@ export interface PropertyProject {
   propertyType: "Residential" | "Commercial" | "Plots";
 }
 
+export interface ApiProjectItem {
+  id: string;
+  name: string;
+  builder: {
+    id: string;
+    name: string;
+    logo?: string | null;
+  };
+  city: PropertyProject["city"];
+  location: string;
+  type: "residential" | "commercial" | "plot";
+  priceLabel: string;
+  configLabel: string;
+  status: "new_launch" | "under_construction" | "ready_to_move";
+  possessionLabel: string;
+  roiScore: number;
+  tags: string[];
+  tagLabel: string | null;
+  image: string;
+}
+
+export interface ProjectsApiResponse {
+  data: ApiProjectItem[];
+  meta?: {
+    page: number;
+    limit: number;
+    total: number;
+    totalPages: number;
+    hasNextPage: boolean;
+  };
+}
+
 export interface MarketCity {
   id: string;
   name: string;

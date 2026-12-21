@@ -52,7 +52,6 @@ export const HOMEPAGE_STATIC_DATA: Omit<HomepageData, "generatedAtIso"> = {
       height: 34,
     },
   ],
-
   projects: [
     {
       id: "samsara-vilasa-2",
